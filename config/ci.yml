@@ -1,0 +1,22 @@
+# CI-optimized Capybara configuration.
+#
+# Tuned for headless environments (GitHub Actions, CircleCI, etc.)
+# with longer wait times to accommodate slower CI hardware.
+
+drivers:
+  default: rack_test
+  javascript: selenium_chrome_headless
+
+server:
+  name: puma
+  options:
+    Silent: true
+
+options:
+  default_max_wait_time: 5        # CI can be slower, increase wait time
+  default_selector: css
+  match: smart
+  raise_server_errors: true
+
+app:
+  type: rails

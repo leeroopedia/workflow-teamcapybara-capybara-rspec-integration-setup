@@ -1,0 +1,26 @@
+# Default Capybara RSpec integration configuration.
+#
+# These values mirror Capybara's built-in defaults with common
+# overrides for CI/development environments.
+
+# Driver settings
+drivers:
+  default: rack_test              # Fast, no JS support — good for most specs
+  javascript: selenium_chrome_headless  # Headless Chrome for JS specs
+
+# Server settings
+server:
+  name: puma                      # Puma is Capybara's default server
+  options:
+    Silent: true                  # Suppress Puma request logging in test output
+
+# Global options
+options:
+  default_max_wait_time: 2        # Seconds to wait for async elements (Capybara default)
+  default_selector: css           # Default selector type (:css or :xpath)
+  match: smart                    # Ambiguity resolution: one, first, smart, prefer_exact
+  raise_server_errors: true       # Re-raise server errors in test process
+
+# Application type
+app:
+  type: rails                     # "rails" or "rack" (affects require statements)
